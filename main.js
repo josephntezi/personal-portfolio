@@ -1,0 +1,13 @@
+(function(){
+  const menu=document.querySelector('.menu-toggle');
+  const nav=document.querySelector('.primary-nav');
+  if(menu&&nav){menu.addEventListener('click',()=>{const open=nav.classList.toggle('open');menu.setAttribute('aria-expanded',String(open));menu.setAttribute('aria-label',open?'Close navigation':'Open navigation');});nav.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{nav.classList.remove('open');menu.setAttribute('aria-expanded','false');menu.setAttribute('aria-label','Open navigation');}));document.addEventListener('click',e=>{if(!nav.contains(e.target)&&!menu.contains(e.target)){nav.classList.remove('open');menu.setAttribute('aria-expanded','false');}});}
+  document.querySelectorAll('[data-year]').forEach(el=>el.textContent=new Date().getFullYear());
+  const progress=document.querySelector('.scroll-progress');
+  const updateProgress=()=>{if(!progress)return;const max=document.documentElement.scrollHeight-window.innerHeight;progress.style.width=(max>0?(window.scrollY/max)*100:0)+'%';};window.addEventListener('scroll',updateProgress,{passive:true});updateProgress();
+  const reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if('IntersectionObserver' in window&&!reduce){document.documentElement.classList.add('reveal-ready');const observer=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add('is-visible');observer.unobserve(entry.target);}}),{threshold:.12,rootMargin:'0px 0px -35px 0px'});document.querySelectorAll('[data-reveal]').forEach(el=>observer.observe(el));}
+  const form=document.getElementById('enquiry-form');
+  if(form){const params=new URLSearchParams(location.search);const topic=params.get('topic');if(topic){const select=form.querySelector('select');const match=[...select.options].find(o=>o.text.toLowerCase().includes(topic.toLowerCase().split(' ')[0]));if(match)select.value=match.value;}
+    form.addEventListener('submit',e=>{e.preventDefault();if(!form.reportValidity())return;const data=new FormData(form);const message=`Hello Joseph,\n\nEnquiry type: ${data.get('type')}\nName / organisation: ${data.get('name')}\n\nMessage:\n${data.get('message')}\n\nSent from the JOH-HACK 369 portfolio.`;const url='https://wa.me/256782167029?text='+encodeURIComponent(message);window.open(url,'_blank','noopener,noreferrer');const note=document.getElementById('form-note');if(note)note.textContent='WhatsApp has been opened. Review your message and press Send when ready.';});}
+})();
